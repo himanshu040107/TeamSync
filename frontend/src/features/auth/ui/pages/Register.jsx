@@ -1,6 +1,7 @@
 import { useAuth } from "../../hooks/useAuth";
 import TeamSyncLogo from "../../../dashboard/ui/components/TeamSyncLogo.jsx";
 import LightfallBackground from "../../../../shared/ui/LightfallBackground.jsx";
+import DemoCredentials from "../components/DemoCredentials.jsx";
 
 const getStrength = (password = "") => {
   let strength = 0;
@@ -188,8 +189,11 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        <footer className="mt-6 text-center text-xs text-[#494551]">
-          © {new Date().getFullYear()} TeamSync. Team collaboration platform.
+        <footer className="mt-6 text-center">
+          <DemoCredentials />
+          <p className="mt-4 text-xs text-[#494551]">
+            © {new Date().getFullYear()} TeamSync. Team collaboration platform.
+          </p>
         </footer>
       </section>
     </main>

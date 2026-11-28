@@ -25,6 +25,7 @@ app.use(
       const allowedOrigins = [
         "https://walrus-app-xw4vh.ondigitalocean.app",
         "https://teamsync-7hqs.onrender.com",
+        "https://teamsync-workspace.onrender.com",
         "http://localhost:5173",
         "http://localhost:3000",
         ...(process.env.FRONTEND_URL || "").split(",").map((origin) => origin.trim()).filter(Boolean),

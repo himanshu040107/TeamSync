@@ -3,6 +3,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { useLocation } from "react-router";
 import TeamSyncLogo from "../../../dashboard/ui/components/TeamSyncLogo.jsx";
 import LightfallBackground from "../../../../shared/ui/LightfallBackground.jsx";
+import DemoCredentials from "../components/DemoCredentials.jsx";
 
 const css = `
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -174,17 +175,10 @@ export default function LoginPage() {
 
         {/* Footer */}
         <footer className="mt-6 text-center">
-          <p className="text-sm text-[#494551]">
-            © 2024 Team Sync. Team collaboration platform.
+          <DemoCredentials />
+          <p className="mt-4 text-xs text-[#494551]">
+            © {new Date().getFullYear()} TeamSync. Team collaboration platform.
           </p>
-          <div className="mt-2 flex justify-center gap-6 text-sm text-[#494551]">
-            <a href="#" className="hover:text-[#cbc4d2] transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-[#cbc4d2] transition-colors">
-              Terms of Service
-            </a>
-          </div>
         </footer>
       </main>
     </div>
