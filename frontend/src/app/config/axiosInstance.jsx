@@ -1,8 +1,13 @@
 import axios from "axios";
 
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+const apiBaseUrl = /^https?:\/\//i.test(configuredApiUrl || "")
+    ? configuredApiUrl
+    : "https://teamsync-server-ofmy.onrender.com/api";
+
 export const axiosInstance=axios.create({
-    // Keep API requests same-origin in development; Vite proxies /api to the local backend.
-    baseURL:"/api",
+    // Ignore relative production values such as `/api`, which would hit the frontend host.
+    baseURL: apiBaseUrl,
     withCredentials:true,
 })
 

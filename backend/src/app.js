@@ -24,8 +24,10 @@ app.use(
     origin: function (origin, callback) {
       const allowedOrigins = [
         "https://walrus-app-xw4vh.ondigitalocean.app",
+        "https://teamsync-7hqs.onrender.com",
         "http://localhost:5173",
-        "http://localhost:3000", // your production frontend
+        "http://localhost:3000",
+        ...(process.env.FRONTEND_URL || "").split(",").map((origin) => origin.trim()).filter(Boolean),
       ];
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
